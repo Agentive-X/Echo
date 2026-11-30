@@ -4,15 +4,28 @@
 
 This working product brief is based on the public product page reviewed on 2026-11-30. It describes intended behavior, not proof of implementation or production readiness. See https://www.agentivex.online/agents/echo.
 
+## MVP implementation status
+
+The current local prototype displays one fixed, generic campaign example for a fictional brand. The UI has no brand/client data input, and the API only serves the static sample.
+
+The prototype has no AI/model integration, channel-specific adaptation, analytics, channel connector, publishing action, authentication, or persistence. It is not based on approved product facts and is not ready for customer use.
+
 ## Users and outcome
 
 Marketing assistant that learns a brand profile and turns one brief into channel-ready campaigns, content, email, and performance-informed revisions.
 
-## Primary workflows
+## Target primary workflows
 
 - Ingest brand guidelines, approved product facts, examples, and prohibited claims.
 - Clarify campaign audience, objective, channels, and deadlines.
 - Generate channel-specific drafts and variants for review; publish only under explicit policy.
+
+## Prototype workflow
+
+1. Load a fixed fictional campaign example from the local API.
+2. Review the generic copy and explicit draft-only limitations.
+
+This prototype does not implement brand onboarding, channel-specific drafting, analytics, or publishing.
 
 ## Guardrails and non-goals
 
