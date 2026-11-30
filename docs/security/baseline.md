@@ -20,6 +20,12 @@ This baseline is a set of required design goals, not evidence that controls are 
 
 Fabricated claims, brand leakage between clients, accidental publication, copyright concerns, and noncompliant commercial messaging. Maintain source-backed product facts and approval records.
 
+## Prototype controls and limitations
+
+- The prototype has no brand/client input, customer-list upload, connector, publishing, or model endpoint; the API serves one fixed fictional example with GET only.
+- The sample is generic and is not supported by approved product facts. Verify claims and obtain review before any future customer use.
+- Run locally on loopback only. No authentication or persistence is implemented.
+
 ## Compliance boundary
 
 Assess legal obligations from actual data, customer relationship, compensation, workflow, and jurisdiction. Do not rely on product disclaimers alone. No HIPAA, GLBA/FTC Safeguards, securities, tax, legal-practice, or other compliance claim is made by this document.

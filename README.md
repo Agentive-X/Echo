@@ -4,27 +4,50 @@
 
 **Marketing Agent by [AgentiveX](https://www.agentivex.online/)**
 
-Learns your brand once and produces campaigns, content, and copy that sound exactly like you—across every channel, 24/7.
+Echo's product direction is brand-aware campaign and content drafting. This repository currently contains a local synthetic prototype that previews one fixed, generic campaign draft.
 
-## What Echo does
+## Prototype boundary
 
-- Learns and applies your brand voice
-- Creates content for every channel
-- Turns a single brief into a campaign
+- The API returns one fixed synthetic example. The UI has no brand/client data input, free-text, file upload, channel connector, or publishing action.
+- The example is not based on a real brand, product, or approved product facts.
+- No AI/model, analytics, authentication, persistence, channel-specific adaptation, or external publishing is implemented.
+- Review every future claim and obtain channel authorization before publication.
 
 [Meet Echo](https://www.agentivex.online/agents/echo)
 
-## About this repository
+## Local development
 
-This starter repository contains product information for Echo. Application source code is not included in this initial setup.
+Requirements: Node.js 22+ and Python 3.11+.
 
-## Support
+Create a Python virtual environment and install the pinned API/test dependencies:
 
-For help, visit [saadmaz.com/contact](https://saadmaz.com/contact) or email [hello@saadmaz.com](mailto:hello@saadmaz.com).
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r services\api\requirements.txt
+```
 
-## License
+Start the API in one terminal:
 
-No license file is included at this time.
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn services.api.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Install and start the web app in another terminal:
+
+```powershell
+npm ci --prefix apps\web
+npm run dev --prefix apps\web
+```
+
+Open the local Vite URL printed in the terminal. The API listens only on loopback.
+
+## Checks
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest services\api\tests
+npm ci --prefix apps\web
+npm run build --prefix apps\web
+```
 
 ## Engineering documentation
 
