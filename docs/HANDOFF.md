@@ -11,10 +11,10 @@ Last updated: 2026-12-12
 
 | # | Step | Status |
 |---|---|---|
-| 1 | Import Leo `main` (plus open Leo PR #8, the LinkedIn Apify actor fix) into Echo as `backend/` + `frontend/`; retire the static synthetic prototype (`apps/web`, `services/api`). | Done (PR: feat/echo-leo-platform-migration) |
+| 1 | Import Leo `main` (plus open Leo PR #8, the LinkedIn Apify actor fix) into Echo as `backend/` + `frontend/`; retire the static synthetic prototype (`apps/web`, `services/api`). | Done (PR Agentive-X/Echo#4) |
 | 2 | Rebrand all user-facing and internal names Leo → Echo (UI copy, component names, storage keys, email copy, tracking snippet, logo/icons, domains → `echo.agentivex.online`). | Done (same PR) |
 | 3 | Adopt Leo's CI (Next.js typecheck + lint, backend pytest, single `CI passed` gate); align docs with the repository standard. | Done (same PR) |
-| 4 | Encrypt connector credentials at rest (WordPress app passwords, GA4 / Search Console / Threads OAuth tokens) with a key from the environment; read legacy values for migration. | In progress |
+| 4 | Encrypt connector credentials at rest (WordPress app passwords, GA4 / Search Console / Threads OAuth tokens) with a key from the environment; read legacy values for migration. | Done (same PR, second commit) |
 | 5 | Re-theme the UI from Leo violet (`#7c3aed`) to the Echo palette (`#9A5A6E` / `#C49FAB`) defined by the website. | Next |
 | 6 | SSRF guard on user-supplied URLs (WordPress site URL, ingestion URLs): block private/loopback/link-local targets. | Next |
 | 7 | Per-channel publishing policy: publishing to WordPress/Threads requires an explicit, recorded per-channel opt-in, matching the website promise "drafts for approval by default". | Next |
@@ -30,14 +30,14 @@ Last updated: 2026-12-12
 
 ## Verification (2026-12-12)
 
-- Backend: `python -m pytest` in `backend/` — 41 passed.
+- Backend: `python -m pytest` in `backend/` — 49 passed (41 imported from Leo + 8 credential-vault tests).
 - Frontend: `npm run typecheck` passed; `npm run lint` passed with 3 pre-existing `react-hooks/exhaustive-deps` warnings.
 - Not verified: a running deployment, live provider calls (all tests mock external services), and UI behavior in a browser.
 
 ## Known gaps and risks
 
 - No Echo deployment or environment exists; Leo's Railway/Vercel/Firebase configuration names still need Echo equivalents.
-- Connector credentials are not yet encrypted at rest (step 4).
+- `CREDENTIALS_ENCRYPTION_KEY` must be set in every environment; without it, connecting GA4, Search Console, Threads or WordPress fails instead of storing plaintext. Legacy plaintext/base64 records are still readable and are re-encrypted on their next save.
 - User-supplied URLs are fetched server-side without an SSRF allowlist (step 6).
 - Publishing is user-initiated per post but there is no stored per-channel policy (step 7).
 - Test coverage is thin relative to the codebase (3 backend test modules; no frontend tests).

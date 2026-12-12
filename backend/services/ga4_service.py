@@ -116,6 +116,8 @@ def _doc_id(uid: str, project_id: str) -> str:
 
 
 def save_tokens(project_id: str, uid: str, tokens: dict) -> None:
+    from backend.services import credential_vault
+    tokens = credential_vault.encrypt_fields(tokens, ("access_token", "refresh_token"))  # raises if no key: never store plaintext
     try:
         from backend.services import firebase_service
         db = firebase_service.get_db()
@@ -141,7 +143,8 @@ def get_tokens(project_id: str, uid: str) -> Optional[dict]:
         doc = db.collection("user_integrations").document(_doc_id(uid, project_id)).get()
         if not doc.exists:
             return None
-        return doc.to_dict()
+        from backend.services import credential_vault
+        return credential_vault.decrypt_fields(doc.to_dict(), ("access_token", "refresh_token"))
     except Exception:
         return None
 

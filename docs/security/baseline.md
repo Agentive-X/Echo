@@ -23,7 +23,7 @@ Fabricated claims, brand leakage between clients, accidental publication, copyri
 ## Current controls and known gaps
 
 - Firebase ID-token authentication and project-membership checks on API routes; per-user rate limiting.
-- Gap: connector credentials (WordPress app passwords, GA4 / Search Console / Threads tokens) are stored unencrypted or base64-encoded in Firestore (fix planned: [HANDOFF](../HANDOFF.md), step 4).
+- Connector credentials (WordPress app passwords, GA4 / Search Console / Threads tokens) are encrypted at rest with Fernet using `CREDENTIALS_ENCRYPTION_KEY`; storing them fails closed when the key is missing. Key rotation is not yet implemented.
 - Gap: server-side fetches of user-supplied URLs have no SSRF allowlist.
 - Gap: no stored per-channel publishing policy; publishing is user-initiated per post.
 - Gap: no tenant-isolation, prompt-injection or revocation test suite yet.

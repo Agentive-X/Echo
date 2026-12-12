@@ -3,7 +3,8 @@ CMS Publishing Service — WordPress REST API.
 
 Auth: WordPress Application Passwords (introduced in WP 5.6).
 The user provides their site URL + a generated Application Password.
-We store the credentials encrypted in Firestore `cms_connections`.
+Credentials are encrypted with credential_vault before storage in `cms_connections`;
+legacy base64 values (`credentials_encoded`) are still readable.
 
 No OAuth server needed — Application Passwords use HTTP Basic auth.
 """
@@ -26,14 +27,21 @@ _CMS_COLLECTION = "cms_connections"
 # Firestore connection CRUD
 # ---------------------------------------------------------------------------
 
-def _encode_credentials(site_url: str, username: str, app_password: str) -> str:
-    """Base64-encode credentials for storage. Not encryption — store in Firestore with access control."""
+_SECRET_FIELDS = ("credentials_encrypted", "credentials_encoded")
+
+
+def _encrypt_credentials(site_url: str, username: str, app_password: str) -> str:
+    from backend.services import credential_vault
     payload = json.dumps({"site_url": site_url, "username": username, "app_password": app_password})
-    return base64.b64encode(payload.encode()).decode()
+    return credential_vault.encrypt(payload)
 
 
-def _decode_credentials(encoded: str) -> dict:
-    return json.loads(base64.b64decode(encoded.encode()).decode())
+def _read_credentials(connection: dict) -> dict:
+    """Decrypt current records; fall back to legacy base64 records written before encryption."""
+    from backend.services import credential_vault
+    if connection.get("credentials_encrypted"):
+        return json.loads(credential_vault.decrypt(connection["credentials_encrypted"]))
+    return json.loads(base64.b64decode(connection["credentials_encoded"].encode()).decode())
 
 
 def save_connection(project_id: str, site_url: str, username: str, app_password: str) -> dict:
@@ -47,13 +55,13 @@ def save_connection(project_id: str, site_url: str, username: str, app_password:
         "type": "wordpress",
         "site_url": normalized_url,
         "username": username,
-        "credentials_encoded": _encode_credentials(normalized_url, username, app_password),
+        "credentials_encrypted": _encrypt_credentials(normalized_url, username, app_password),
         "connected_at": now,
         "updated_at": now,
     }
     ref = db.collection(_CMS_COLLECTION).document()
     ref.set(data)
-    safe = {k: v for k, v in data.items() if k != "credentials_encoded"}
+    safe = {k: v for k, v in data.items() if k not in _SECRET_FIELDS}
     return {"id": ref.id, **safe}
 
 
@@ -70,7 +78,7 @@ def list_connections(project_id: str) -> list[dict]:
         results = []
         for d in docs:
             data = d.to_dict()
-            safe = {k: v for k, v in data.items() if k != "credentials_encoded"}
+            safe = {k: v for k, v in data.items() if k not in _SECRET_FIELDS}
             results.append({"id": d.id, **safe})
         return results
     except Exception as exc:
@@ -153,7 +161,7 @@ async def publish_post(
     if not connection:
         return {"ok": False, "error": "Connection not found"}
 
-    creds = _decode_credentials(connection["credentials_encoded"])
+    creds = _read_credentials(connection)
     site_url = creds["site_url"]
     auth = _wp_auth_header(creds["username"], creds["app_password"])
 

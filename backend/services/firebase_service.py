@@ -2488,8 +2488,9 @@ def save_threads_token(uid: str, token_data: dict) -> None:
     db = get_db()
     expires_in = int(token_data.get("expires_in", 5183944))  # ~60 days
     expires_at = _dt.datetime.utcnow() + _dt.timedelta(seconds=expires_in)
+    from backend.services import credential_vault
     payload = {
-        "access_token": token_data.get("access_token", ""),
+        "access_token": credential_vault.encrypt(token_data.get("access_token", "")),
         "threads_user_id": token_data.get("user_id", ""),
         "expires_at": expires_at.isoformat() + "Z",
         "token_type": token_data.get("token_type", "bearer"),
@@ -2513,7 +2514,10 @@ def get_threads_token(uid: str) -> dict | None:
         .collection("threads").document("token")
         .get()
     )
-    return doc.to_dict() if doc.exists else None
+    if not doc.exists:
+        return None
+    from backend.services import credential_vault
+    return credential_vault.decrypt_fields(doc.to_dict(), ("access_token",))
 
 
 def delete_threads_token(uid: str) -> None:

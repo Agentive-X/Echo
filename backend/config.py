@@ -147,6 +147,11 @@ class Settings(BaseSettings):
     SENTRY_TRACES_SAMPLE_RATE: float = 0.1   # 10% of requests traced in production
     POSTHOG_API_KEY: Optional[str] = None    # server-side event capture (optional)
 
+    # --- Credential encryption ---
+    # Fernet key for connector credentials at rest (OAuth tokens, CMS app passwords).
+    # Generate: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+    CREDENTIALS_ENCRYPTION_KEY: Optional[str] = None
+
     # --- App Config ---
     ENVIRONMENT: str = "development"
     LOG_LEVEL: str = "INFO"
