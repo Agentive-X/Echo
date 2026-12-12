@@ -4,11 +4,9 @@
 
 This working product brief is based on the public product page reviewed on 2026-11-30. It describes intended behavior, not proof of implementation or production readiness. See https://www.agentivex.online/agents/echo.
 
-## MVP implementation status
+## Implementation status
 
-The current local prototype displays one fixed, generic campaign example for a fictional brand. The UI has no brand/client data input, and the API only serves the static sample.
-
-The prototype has no AI/model integration, channel-specific adaptation, analytics, channel connector, publishing action, authentication, or persistence. It is not based on approved product facts and is not ready for customer use.
+Echo now contains the brand-marketing platform originally built as Leo (see [HANDOFF](../HANDOFF.md)). The code implements brand ingestion into a Brand Core, brand-aware streaming chat, campaign and content generation, channel-specific formats, blog/SEO tooling, competitor intelligence, analytics integrations, team workspaces, and billing. It has not been deployed or accepted as Echo and is not ready for customer use.
 
 ## Users and outcome
 
@@ -20,12 +18,11 @@ Marketing assistant that learns a brand profile and turns one brief into channel
 - Clarify campaign audience, objective, channels, and deadlines.
 - Generate channel-specific drafts and variants for review; publish only under explicit policy.
 
-## Prototype workflow
+## Implemented workflow (code level)
 
-1. Load a fixed fictional campaign example from the local API.
-2. Review the generic copy and explicit draft-only limitations.
-
-This prototype does not implement brand onboarding, channel-specific drafting, analytics, or publishing.
+1. Create a project (brand workspace) and ingest the brand's website and social profiles into a Brand Core.
+2. Chat with Echo or use the campaign, content studio, carousel, blog and strategy tools; outputs are drafts.
+3. Optionally connect GA4, Search Console, Threads or WordPress; publishing to WordPress/Threads is a user-initiated action per post.
 
 ## Guardrails and non-goals
 

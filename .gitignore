@@ -9,3 +9,40 @@ dist/
 .env.*
 !.env.example
 *.log
+# Python
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+*.egg-info/
+build/
+.mypy_cache/
+
+# Secrets & credentials - NEVER commit these
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+backend/firebase-service-account.json
+*-service-account.json
+*.pem
+# Node / Next.js
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.vercel/
+.npm/
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+# Logs
+logs/
+# Testing
+coverage/
+htmlcov/

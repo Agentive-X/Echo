@@ -2,7 +2,7 @@
 
 ## Current status
 
-Echo has a local synthetic-campaign UI and API with focused tests and CI. There is no deployment configuration, authentication, persistence, channel integration, production support model, or production readiness assessment. The example is not customer-ready and cannot publish.
+Echo carries Leo's FastAPI + Next.js platform with CI (typecheck, lint, backend tests). Deployment notes for Railway (API) and Vercel (web) are in [deployment.md](deployment.md), but no Echo environment, owner, SLO, or production readiness evidence exists. Required configuration names are listed in `backend/.env.example` and `frontend/.env.example`.
 
 ## Before any production launch
 

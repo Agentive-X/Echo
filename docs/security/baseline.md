@@ -20,11 +20,13 @@ This baseline is a set of required design goals, not evidence that controls are 
 
 Fabricated claims, brand leakage between clients, accidental publication, copyright concerns, and noncompliant commercial messaging. Maintain source-backed product facts and approval records.
 
-## Prototype controls and limitations
+## Current controls and known gaps
 
-- The prototype has no brand/client input, customer-list upload, connector, publishing, or model endpoint; the API serves one fixed fictional example with GET only.
-- The sample is generic and is not supported by approved product facts. Verify claims and obtain review before any future customer use.
-- Run locally on loopback only. No authentication or persistence is implemented.
+- Firebase ID-token authentication and project-membership checks on API routes; per-user rate limiting.
+- Gap: connector credentials (WordPress app passwords, GA4 / Search Console / Threads tokens) are stored unencrypted or base64-encoded in Firestore (fix planned: [HANDOFF](../HANDOFF.md), step 4).
+- Gap: server-side fetches of user-supplied URLs have no SSRF allowlist.
+- Gap: no stored per-channel publishing policy; publishing is user-initiated per post.
+- Gap: no tenant-isolation, prompt-injection or revocation test suite yet.
 
 ## Compliance boundary
 
