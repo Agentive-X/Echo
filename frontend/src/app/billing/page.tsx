@@ -35,8 +35,8 @@ const PLANS = [
     label: 'Pro',
     price: 49,
     icon: Zap,
-    color: 'text-violet-400',
-    borderColor: 'border-violet-500/50',
+    color: 'text-echo-400',
+    borderColor: 'border-echo-500/50',
     popular: true,
     credits: '3,000 credits / month',
     features: [
@@ -233,7 +233,7 @@ export default function BillingPage() {
                 }`}
               >
                 {plan.popular && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-violet-600 px-3 py-0.5 text-xs font-semibold text-white">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-echo-600 px-3 py-0.5 text-xs font-semibold text-white">
                     Most popular
                   </span>
                 )}
@@ -286,7 +286,7 @@ export default function BillingPage() {
                     disabled={!!upgrading || (isPaid && plan.key === 'pro' && currentPlan === 'agency')}
                     className={`w-full rounded-lg py-2 text-sm font-medium transition-colors disabled:opacity-50 ${
                       plan.key === 'pro'
-                        ? 'bg-violet-600 hover:bg-violet-500 text-white'
+                        ? 'bg-echo-600 hover:bg-echo-500 text-white'
                         : 'bg-amber-600 hover:bg-amber-500 text-white'
                     }`}
                   >

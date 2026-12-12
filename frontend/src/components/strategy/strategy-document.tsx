@@ -13,7 +13,7 @@ import type { MarketingStrategy, StrategySection } from '@/types'
 
 const SECTION_META: { match: string; icon: string; accent: string; bg: string }[] = [
   { match: 'situation',    icon: '🔍', accent: 'border-blue-500/30',    bg: 'bg-blue-500/5' },
-  { match: 'funnel',       icon: '🧭', accent: 'border-violet-500/30',  bg: 'bg-violet-500/5' },
+  { match: 'funnel',       icon: '🧭', accent: 'border-echo-500/30',  bg: 'bg-echo-500/5' },
   { match: 'content',      icon: '📝', accent: 'border-emerald-500/30', bg: 'bg-emerald-500/5' },
   { match: 'campaign',     icon: '📅', accent: 'border-amber-500/30',   bg: 'bg-amber-500/5' },
   { match: 'timeline',     icon: '📅', accent: 'border-amber-500/30',   bg: 'bg-amber-500/5' },

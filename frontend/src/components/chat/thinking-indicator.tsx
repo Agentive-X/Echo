@@ -30,9 +30,9 @@ const TOOL_CONFIG: Record<string, ToolConfig> = {
   find_similar_companies: {
     icon: <Search className="w-3.5 h-3.5" />,
     label: 'Finding similar companies',
-    accent: 'text-violet-500',
-    accentBg: 'bg-violet-500/10',
-    accentBorder: 'border-violet-500/20',
+    accent: 'text-echo-500',
+    accentBg: 'bg-echo-500/10',
+    accentBorder: 'border-echo-500/20',
     verb: 'Scanning',
   },
   research_topic: {

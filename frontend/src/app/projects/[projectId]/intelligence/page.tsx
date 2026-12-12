@@ -75,7 +75,7 @@ const POSITION_CONFIG = {
   winning:    { label: 'Winning',    color: 'text-emerald-600', bg: 'bg-emerald-500/10', icon: <TrendingUp className="w-3.5 h-3.5" /> },
   competitive:{ label: 'Competitive', color: 'text-blue-500',  bg: 'bg-blue-500/10',    icon: <Minus className="w-3.5 h-3.5" /> },
   losing:     { label: 'Behind',     color: 'text-red-500',    bg: 'bg-red-500/10',     icon: <TrendingDown className="w-3.5 h-3.5" /> },
-  untapped:   { label: 'Untapped',   color: 'text-violet-500', bg: 'bg-violet-500/10',  icon: <Sparkles className="w-3.5 h-3.5" /> },
+  untapped:   { label: 'Untapped',   color: 'text-echo-500', bg: 'bg-echo-500/10',  icon: <Sparkles className="w-3.5 h-3.5" /> },
 }
 
 const PRIORITY_CONFIG = {
@@ -442,7 +442,7 @@ export default function IntelligencePage() {
             <button
               onClick={handleGenerateStrategy}
               disabled={strategyLoading}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs border border-violet-500/30 text-violet-400 rounded-md hover:bg-violet-500/10 disabled:opacity-50 transition-colors"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs border border-echo-500/30 text-echo-400 rounded-md hover:bg-echo-500/10 disabled:opacity-50 transition-colors"
             >
               {strategyLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
               {strategyLoading ? 'Generating…' : 'Strategy Plan'}
@@ -974,7 +974,7 @@ function DiscoveredBanner({
               className={cn(
                 'px-2.5 py-0.5 rounded-full text-[10px] font-medium border transition-colors',
                 geoFilter === g
-                  ? 'bg-violet-600 text-white border-violet-600'
+                  ? 'bg-echo-600 text-white border-echo-600'
                   : 'bg-muted/50 text-muted-foreground border-border hover:text-foreground',
               )}
             >
@@ -1039,7 +1039,7 @@ function DiscoveredBanner({
                     <span key={s} className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400">{s}</span>
                   ))}
                   {c.geography && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-violet-500/10 text-violet-400">{c.geography}</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-echo-500/10 text-echo-400">{c.geography}</span>
                   )}
                 </div>
               )}
@@ -1204,7 +1204,7 @@ function KebabMenu({
 // ---------------------------------------------------------------------------
 
 const AVATAR_GRADIENTS = [
-  'from-violet-500 to-purple-600',
+  'from-echo-500 to-purple-600',
   'from-blue-500 to-cyan-600',
   'from-emerald-500 to-teal-600',
   'from-rose-500 to-pink-600',
@@ -1293,12 +1293,12 @@ function CompetitorCard({ snapshot, onOpenReport, onEdit, onRemove }: {
 
       {/* Our opportunity */}
       {web_analysis?.opportunity && (
-        <div className="mx-5 mb-4 rounded-xl bg-violet-500/8 border border-violet-500/20 p-4">
+        <div className="mx-5 mb-4 rounded-xl bg-echo-500/8 border border-echo-500/20 p-4">
           <div className="flex items-center gap-2 mb-2">
-            <div className="w-5 h-5 rounded-full bg-violet-500/20 flex items-center justify-center shrink-0">
-              <Target className="w-3 h-3 text-violet-400" />
+            <div className="w-5 h-5 rounded-full bg-echo-500/20 flex items-center justify-center shrink-0">
+              <Target className="w-3 h-3 text-echo-400" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-violet-400">OUR OPPORTUNITY</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-echo-400">OUR OPPORTUNITY</span>
           </div>
           <p className="text-xs text-foreground/80 leading-relaxed">{web_analysis.opportunity}</p>
         </div>
@@ -1316,7 +1316,7 @@ function CompetitorCard({ snapshot, onOpenReport, onEdit, onRemove }: {
         ) : <div />}
         <button
           onClick={() => onOpenReport(snapshot)}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold transition-colors shadow-sm"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-echo-600 hover:bg-echo-700 text-white text-xs font-semibold transition-colors shadow-sm"
         >
           <FileText className="w-3.5 h-3.5" />
           Deep-dive report
@@ -1396,7 +1396,7 @@ function CompetitorListRow({ snapshot, onOpenReport, onEdit, onRemove }: {
       {/* Deep-dive button */}
       <button
         onClick={() => onOpenReport(snapshot)}
-        className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold transition-colors shrink-0 shadow-sm"
+        className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-echo-600 hover:bg-echo-700 text-white text-xs font-semibold transition-colors shrink-0 shadow-sm"
       >
         Deep-dive <ArrowRight className="w-3.5 h-3.5" />
       </button>
@@ -1424,7 +1424,7 @@ function StrategyPanel({
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-64 gap-3">
-        <Loader2 className="w-7 h-7 animate-spin text-violet-400" />
+        <Loader2 className="w-7 h-7 animate-spin text-echo-400" />
         <p className="text-sm text-muted-foreground">Generating strategy plan…</p>
         <p className="text-xs text-muted-foreground/60">Analysing competitor data + running AI - takes 20–40 seconds</p>
       </div>
@@ -1454,7 +1454,7 @@ function StrategyPanel({
   if (!strategy) {
     return (
       <div className="flex flex-col items-center justify-center h-64 gap-3 text-center">
-        <Sparkles className="w-8 h-8 text-violet-400/50" />
+        <Sparkles className="w-8 h-8 text-echo-400/50" />
         <p className="text-sm text-muted-foreground">Generate a detailed competitive strategy based on your competitor data.</p>
         <p className="text-xs text-muted-foreground/60">Takes 20–40 seconds to analyse all competitors</p>
         <button

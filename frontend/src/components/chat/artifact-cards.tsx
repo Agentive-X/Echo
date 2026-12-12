@@ -977,14 +977,14 @@ function StrategyBriefCard({ artifact }: { artifact: StrategyBriefArtifact }) {
           </div>
         ))}
         {artifact.key_actions && artifact.key_actions.length > 0 && (
-          <div className="rounded-lg border border-violet-200 bg-violet-50 dark:bg-violet-950/20 p-3">
-            <p className="text-xs font-semibold text-violet-700 dark:text-violet-400 mb-2 flex items-center gap-1.5">
+          <div className="rounded-lg border border-echo-200 bg-echo-50 dark:bg-echo-950/20 p-3">
+            <p className="text-xs font-semibold text-echo-700 dark:text-echo-400 mb-2 flex items-center gap-1.5">
               <Lightbulb className="w-3 h-3" />Key Actions
             </p>
             <ul className="space-y-1">
               {artifact.key_actions.map((a, i) => (
                 <li key={i} className="text-xs text-muted-foreground flex items-start gap-1.5">
-                  <span className="text-violet-500 mt-0.5">→</span>{a}
+                  <span className="text-echo-500 mt-0.5">→</span>{a}
                 </li>
               ))}
             </ul>

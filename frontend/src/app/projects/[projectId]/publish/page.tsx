@@ -24,7 +24,7 @@ const PLATFORM_COLORS: Record<string, string> = {
   tiktok: 'bg-neutral-800',
   linkedin: 'bg-blue-700',
   x: 'bg-neutral-600',
-  email: 'bg-violet-500',
+  email: 'bg-echo-500',
 }
 
 const PLATFORM_LINKS: Record<string, string> = {

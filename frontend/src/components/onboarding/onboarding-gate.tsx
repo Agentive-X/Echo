@@ -98,7 +98,7 @@ export function OnboardingGate({ projectId, projectName }: Props) {
           className="bg-card border border-border rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden"
         >
           {/* Header */}
-          <div className="bg-gradient-to-br from-violet-600 to-purple-700 p-6 text-white relative">
+          <div className="bg-gradient-to-br from-echo-600 to-purple-700 p-6 text-white relative">
             <button
               onClick={() => setDismissed(true)}
               className="absolute top-4 right-4 text-white/60 hover:text-white transition-colors"
@@ -211,8 +211,8 @@ export function OnboardingGate({ projectId, projectName }: Props) {
               <div className="space-y-4 text-center py-4">
                 <div className="flex items-center justify-center">
                   <div className="relative">
-                    <div className="w-16 h-16 rounded-full border-4 border-violet-200 border-t-violet-600 animate-spin" />
-                    <Sparkles className="w-6 h-6 text-violet-600 absolute inset-0 m-auto" />
+                    <div className="w-16 h-16 rounded-full border-4 border-echo-200 border-t-echo-600 animate-spin" />
+                    <Sparkles className="w-6 h-6 text-echo-600 absolute inset-0 m-auto" />
                   </div>
                 </div>
                 <div>

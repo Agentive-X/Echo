@@ -13,10 +13,10 @@ const ACTION_META: Record<string, { label: string; color: string }> = {
   reset_usage:      { label: 'Reset usage',         color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10' },
   suspend_user:     { label: 'Suspended user',      color: 'text-amber-600 dark:text-amber-400 bg-amber-500/10' },
   unsuspend_user:   { label: 'Unsuspended user',    color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10' },
-  override_limits:  { label: 'Overrode limits',     color: 'text-violet-600 dark:text-violet-400 bg-violet-500/10' },
+  override_limits:  { label: 'Overrode limits',     color: 'text-echo-600 dark:text-echo-400 bg-echo-500/10' },
   delete_user:      { label: 'Deleted user',        color: 'text-destructive bg-destructive/10' },
   delete_project:   { label: 'Deleted project',     color: 'text-destructive bg-destructive/10' },
-  grant_admin:      { label: 'Granted admin',       color: 'text-violet-600 dark:text-violet-400 bg-violet-500/10' },
+  grant_admin:      { label: 'Granted admin',       color: 'text-echo-600 dark:text-echo-400 bg-echo-500/10' },
   revoke_admin:     { label: 'Revoked admin',       color: 'text-amber-600 dark:text-amber-400 bg-amber-500/10' },
 }
 

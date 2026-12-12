@@ -430,7 +430,7 @@ export default function BlogBriefPage() {
                   {brief.semantic_keywords.map((sk, i) => {
                     const intentColor: Record<string, string> = {
                       Informational: 'bg-blue-500/10 text-blue-700 dark:text-blue-400',
-                      Navigational:  'bg-violet-500/10 text-violet-700 dark:text-violet-400',
+                      Navigational:  'bg-echo-500/10 text-echo-700 dark:text-echo-400',
                       Commercial:    'bg-orange-500/10 text-orange-700 dark:text-orange-400',
                       Transactional: 'bg-green-500/10 text-green-700 dark:text-green-400',
                     }
@@ -483,13 +483,13 @@ export default function BlogBriefPage() {
                   const intentColors: Record<string, string> = {
                     informational: 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20',
                     commercial: 'bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/20',
-                    navigational: 'bg-violet-500/10 text-violet-700 dark:text-violet-400 border-violet-500/20',
+                    navigational: 'bg-echo-500/10 text-echo-700 dark:text-echo-400 border-echo-500/20',
                     transactional: 'bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/20',
                   }
                   const selectedColors: Record<string, string> = {
                     informational: 'bg-blue-500/20 text-blue-800 dark:text-blue-300 border-blue-500',
                     commercial: 'bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-500',
-                    navigational: 'bg-violet-500/20 text-violet-800 dark:text-violet-300 border-violet-500',
+                    navigational: 'bg-echo-500/20 text-echo-800 dark:text-echo-300 border-echo-500',
                     transactional: 'bg-green-500/20 text-green-800 dark:text-green-300 border-green-500',
                   }
                   return (
