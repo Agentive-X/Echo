@@ -10,6 +10,7 @@ No OAuth server needed — Application Passwords use HTTP Basic auth.
 """
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
 import logging
@@ -17,6 +18,8 @@ from datetime import datetime, timezone
 from typing import Optional
 
 import httpx
+
+from backend.services import url_guard
 
 logger = logging.getLogger(__name__)
 
@@ -116,6 +119,10 @@ async def test_connection(site_url: str, username: str, app_password: str) -> di
     Returns { ok, display_name, site_name } or { ok: False, error }.
     """
     try:
+        await asyncio.to_thread(url_guard.assert_public_http_url, site_url, require_https=True)
+    except url_guard.UnsafeURLError as exc:
+        return {"ok": False, "error": str(exc)}
+    try:
         async with httpx.AsyncClient(timeout=15.0) as client:
             resp = await client.get(
                 f"{site_url.rstrip('/')}/wp-json/wp/v2/users/me",
@@ -142,6 +149,7 @@ async def test_connection(site_url: str, username: str, app_password: str) -> di
 
 
 async def publish_post(
+    project_id: str,
     connection_id: str,
     title: str,
     content: str,
@@ -158,11 +166,15 @@ async def publish_post(
     Returns { ok, post_id, post_url, edit_url } or { ok: False, error }.
     """
     connection = _get_connection(connection_id)
-    if not connection:
+    if not connection or connection.get("project_id") != project_id:
         return {"ok": False, "error": "Connection not found"}
 
     creds = _read_credentials(connection)
     site_url = creds["site_url"]
+    try:
+        await asyncio.to_thread(url_guard.assert_public_http_url, site_url, require_https=True)
+    except url_guard.UnsafeURLError as exc:
+        return {"ok": False, "error": str(exc)}
     auth = _wp_auth_header(creds["username"], creds["app_password"])
 
     body: dict = {

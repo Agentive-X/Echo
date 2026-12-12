@@ -23,7 +23,7 @@ from pydantic import BaseModel
 from backend.config import settings
 from backend.middleware.auth import CurrentUser
 from backend.api.deps import get_project_or_404, assert_editor
-from backend.services import firebase_service
+from backend.services import firebase_service, publishing_policy
 from backend.services.integrations import threads_client
 
 logger = logging.getLogger(__name__)
@@ -166,6 +166,7 @@ async def threads_profile(project_id: str, user: CurrentUser):
     """Return the connected user's Threads profile."""
     project = get_project_or_404(project_id)
     assert_editor(project, user["uid"])
+    publishing_policy.assert_publishing_allowed(project, "threads")
 
     token = firebase_service.get_threads_token(user["uid"])
     if not token:

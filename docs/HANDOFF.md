@@ -16,8 +16,8 @@ Last updated: 2026-12-12
 | 3 | Adopt Leo's CI (Next.js typecheck + lint, backend pytest, single `CI passed` gate); align docs with the repository standard. | Done (same PR) |
 | 4 | Encrypt connector credentials at rest (WordPress app passwords, GA4 / Search Console / Threads OAuth tokens) with a key from the environment; read legacy values for migration. | Done (same PR, second commit) |
 | 5 | Re-theme the UI from Leo violet (`#7c3aed`) to the Echo palette (`#9A5A6E` / `#C49FAB`) defined by the website. | Next |
-| 6 | SSRF guard on user-supplied URLs (WordPress site URL, ingestion URLs): block private/loopback/link-local targets. | Next |
-| 7 | Per-channel publishing policy: publishing to WordPress/Threads requires an explicit, recorded per-channel opt-in, matching the website promise "drafts for approval by default". | Next |
+| 6 | SSRF guard on user-supplied URLs (WordPress site URL, ingestion URLs): block private/loopback/link-local targets. | Done: WordPress site URLs (connection test and publish) must be public HTTPS hosts. Ingestion URLs still need the same guard. |
+| 7 | Per-channel publishing policy: publishing to WordPress/Threads requires an explicit, recorded per-channel opt-in, matching the website promise "drafts for approval by default". | Done: off by default; admins toggle per channel in Settings → Integrations → Publishing; changes record who and when. WordPress drafts stay allowed. |
 | 8 | Stand up Echo-owned infrastructure: Firebase project, Railway (API) and Vercel (web) projects, `echo.agentivex.online` DNS, secrets. Needs owner accounts. | Blocked on owner |
 | 9 | Decide the fate of the Leo repo and any Leo production data (archive vs. keep running; Firestore data migration of `leo_*` lead-score fields and browser storage keys, which were renamed to `echo_*`). | Blocked on owner |
 
@@ -30,7 +30,7 @@ Last updated: 2026-12-12
 
 ## Verification (2026-12-12)
 
-- Backend: `python -m pytest` in `backend/` — 49 passed (41 imported from Leo + 8 credential-vault tests).
+- Backend: `python -m pytest` in `backend/` — 70 passed (41 imported from Leo + credential vault, URL guard and publishing-policy tests).
 - Frontend: `npm run typecheck` passed; `npm run lint` passed with 3 pre-existing `react-hooks/exhaustive-deps` warnings.
 - Not verified: a running deployment, live provider calls (all tests mock external services), and UI behavior in a browser.
 
@@ -38,8 +38,9 @@ Last updated: 2026-12-12
 
 - No Echo deployment or environment exists; Leo's Railway/Vercel/Firebase configuration names still need Echo equivalents.
 - `CREDENTIALS_ENCRYPTION_KEY` must be set in every environment; without it, connecting GA4, Search Console, Threads or WordPress fails instead of storing plaintext. Legacy plaintext/base64 records are still readable and are re-encrypted on their next save.
-- User-supplied URLs are fetched server-side without an SSRF allowlist (step 6).
-- Publishing is user-initiated per post but there is no stored per-channel policy (step 7).
+- Ingestion and scraping URLs are not yet run through `url_guard`; only WordPress site URLs are.
+- Fixed alongside step 7: publishing used a CMS connection by ID without checking it belonged to the project in the URL.
+- Existing projects start with direct publishing off, so a team that published live to WordPress or Threads under Leo must have an admin turn the channel on.
 - Test coverage is thin relative to the codebase (3 backend test modules; no frontend tests).
 
 ## Open decisions for the owner

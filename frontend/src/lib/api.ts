@@ -339,6 +339,12 @@ function makePillar1Handler(callbacks: Pillar1StreamCallbacks) {
 // Public API surface
 // ---------------------------------------------------------------------------
 
+export interface PublishingPolicy {
+  channels: { wordpress: boolean; threads: boolean }
+  updatedBy: string | null
+  updatedAt: string | null
+}
+
 export const api = {
   // -------------------------------------------------------------------------
   // Projects
@@ -1807,6 +1813,15 @@ export const api = {
     /** Fetch a single carousel with html_content. */
     get: (projectId: string, carouselId: string) =>
       get<import('@/types').Carousel>(`/projects/${projectId}/carousel/${carouselId}`),
+  },
+
+  publishing: {
+    /** Which channels Echo may publish to directly (drafts only by default). */
+    getPolicy: (projectId: string) =>
+      get<PublishingPolicy>(`/projects/${projectId}/publishing-policy`),
+    /** Admin only: enable or disable direct publishing per channel. */
+    updatePolicy: (projectId: string, channels: Partial<PublishingPolicy['channels']>) =>
+      patch<PublishingPolicy>(`/projects/${projectId}/publishing-policy`, { channels }),
   },
 
   threads: {

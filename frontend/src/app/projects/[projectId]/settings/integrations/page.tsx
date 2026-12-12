@@ -9,6 +9,7 @@ import {
 import { toast } from 'sonner'
 import { SidebarToggle } from '@/components/layout/sidebar'
 import { api } from '@/lib/api'
+import { PublishingPolicyCard } from '@/components/settings/publishing-policy-card'
 import { cn } from '@/lib/utils'
 
 // ---------------------------------------------------------------------------
@@ -549,6 +550,11 @@ export default function IntegrationsPage() {
 
       <div className="flex-1 overflow-y-auto p-6">
         <div className="max-w-2xl mx-auto space-y-6">
+
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-3">Publishing</p>
+            <PublishingPolicyCard projectId={projectId} />
+          </div>
 
           {/* Echo Analytics (first-party) */}
           <div>

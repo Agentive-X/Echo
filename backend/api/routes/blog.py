@@ -24,7 +24,7 @@ Endpoints:
 """
 import asyncio
 import logging
-from typing import Optional
+from typing import Literal, Optional
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, HTTPException, Query, Request
@@ -34,6 +34,7 @@ from pydantic import BaseModel, Field, HttpUrl
 from backend.api.deps import get_project_as_editor, get_project_as_member
 from backend.config import settings
 from backend.middleware.auth import CurrentUser
+from backend.services import publishing_policy
 from backend.services.blog import (
     brief_service,
     cms_publishing_service,
@@ -74,7 +75,7 @@ class PublishRequest(BaseModel):
     connection_id: str = Field(...)
     title: str = Field(..., min_length=1, max_length=500)
     content: str = Field(..., min_length=1)
-    status: str = Field(default="draft")
+    status: Literal["draft", "publish"] = "draft"
     slug: Optional[str] = None
     excerpt: Optional[str] = None
     tags: Optional[list[str]] = None
@@ -244,9 +245,12 @@ async def publish_to_cms(
     body: PublishRequest,
     user: CurrentUser,
 ):
-    get_project_as_editor(project_id, user["uid"])
+    project = get_project_as_editor(project_id, user["uid"])
+    if body.status == "publish":
+        publishing_policy.assert_publishing_allowed(project, "wordpress")
 
     result = await cms_publishing_service.publish_post(
+        project_id=project_id,
         connection_id=body.connection_id,
         title=body.title,
         content=body.content,
