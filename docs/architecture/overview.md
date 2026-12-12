@@ -6,9 +6,12 @@ Target architecture brief, not an implementation or compliance assertion. Keep t
 
 ## Current implementation
 
-The local prototype has a React/TypeScript UI under `apps/web` and a FastAPI service under `services/api`. The UI requests `GET /api/v1/demo-campaign`, which returns one fixed generic campaign for a fictional brand. There is no request body, user-supplied brand data, model call, channel connector, analytics, persistence, or external publishing.
+- `frontend/`: Next.js 15 (App Router, Zustand, shadcn/ui, Tailwind). Calls the API through a `/api/backend` rewrite.
+- `backend/`: FastAPI with route modules under `backend/api/routes`, services under `backend/services`, Firebase Authentication for identity, Firestore for data, SlowAPI rate limiting, and request IDs.
+- Providers: Anthropic Claude (chat/generation), Google Gemini (extraction/images), Exa and Tavily (search), Firecrawl and Apify (ingestion), Stripe (billing), Resend (email), Cloudflare R2 (assets), GA4 / Search Console / Threads / WordPress (connectors).
+- Details: [system design](system-design.md) and [technical inventory](technical-inventory.md).
 
-The API is intended to run on loopback and allows only the local Vite development origins. This is a local demonstration boundary, not a production security architecture.
+No Echo-owned deployment exists yet; the code was migrated from Leo on 2026-12-12.
 
 ## Target service boundary
 
