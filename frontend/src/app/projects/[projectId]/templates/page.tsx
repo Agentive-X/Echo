@@ -253,7 +253,7 @@ function TemplateCard({ template, onEdit, onDelete, projectId }: {
           title={shared ? 'Remove from community' : 'Share to community gallery'}
           className={cn(
             'flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs border border-border transition-colors',
-            shared ? 'text-violet-600 border-violet-200 bg-violet-50' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+            shared ? 'text-echo-600 border-echo-200 bg-echo-50' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
           )}
         >
           {sharing ? <Loader2 className="w-3 h-3 animate-spin" /> : shared ? <Globe className="w-3 h-3" /> : <Share2 className="w-3 h-3" />}

@@ -10,6 +10,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Echo brand scale: 600 = #9A5A6E, 300 = #C49FAB (agentivex.online).
+        echo: {
+          50: "hsl(341 30% 97% / <alpha-value>)",
+          100: "hsl(341 30% 94% / <alpha-value>)",
+          200: "hsl(341 28% 85% / <alpha-value>)",
+          300: "hsl(341 24% 70% / <alpha-value>)",
+          400: "hsl(341 26% 60% / <alpha-value>)",
+          500: "hsl(341 26% 54% / <alpha-value>)",
+          600: "hsl(341 26% 48% / <alpha-value>)",
+          700: "hsl(341 28% 39% / <alpha-value>)",
+          800: "hsl(341 30% 30% / <alpha-value>)",
+          900: "hsl(341 32% 22% / <alpha-value>)",
+          950: "hsl(341 34% 14% / <alpha-value>)",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

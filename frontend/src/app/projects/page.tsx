@@ -18,7 +18,7 @@ import type { Project } from '@/types'
 // ---------------------------------------------------------------------------
 
 const PALETTES = [
-  { header: 'from-violet-600 via-violet-700 to-violet-900', avatar: 'bg-violet-600' },
+  { header: 'from-echo-600 via-echo-700 to-echo-900', avatar: 'bg-echo-600' },
   { header: 'from-blue-600 via-blue-700 to-blue-900',       avatar: 'bg-blue-600'   },
   { header: 'from-emerald-500 via-emerald-600 to-emerald-800', avatar: 'bg-emerald-600' },
   { header: 'from-amber-500 via-amber-600 to-orange-700',   avatar: 'bg-amber-500'  },

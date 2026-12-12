@@ -69,12 +69,12 @@ export function UpgradeModal({ open, onClose, reason }: UpgradeModalProps) {
 
             <div className="space-y-3">
               {/* Pro */}
-              <div className="rounded-xl border border-violet-500/30 bg-violet-500/5 p-4">
+              <div className="rounded-xl border border-echo-500/30 bg-echo-500/5 p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Zap size={16} className="text-violet-400" />
+                    <Zap size={16} className="text-echo-400" />
                     <span className="font-semibold">Pro</span>
-                    <span className="rounded-full bg-violet-600 px-2 py-0.5 text-xs text-white">Popular</span>
+                    <span className="rounded-full bg-echo-600 px-2 py-0.5 text-xs text-white">Popular</span>
                   </div>
                   <span className="text-lg font-bold">$29<span className="text-xs font-normal text-muted-foreground">/mo</span></span>
                 </div>
@@ -84,7 +84,7 @@ export function UpgradeModal({ open, onClose, reason }: UpgradeModalProps) {
                 <button
                   onClick={() => handleUpgrade('pro')}
                   disabled={!!upgrading}
-                  className="mt-3 w-full rounded-lg bg-violet-600 py-2 text-sm font-medium text-white hover:bg-violet-500 disabled:opacity-50 transition-colors"
+                  className="mt-3 w-full rounded-lg bg-echo-600 py-2 text-sm font-medium text-white hover:bg-echo-500 disabled:opacity-50 transition-colors"
                 >
                   {upgrading === 'pro' ? <Loader2 size={14} className="animate-spin mx-auto" /> : 'Upgrade to Pro'}
                 </button>

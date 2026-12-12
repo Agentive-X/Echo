@@ -28,14 +28,14 @@ const PLATFORM_COLORS: Record<string, string> = {
   tiktok: 'bg-neutral-900',
   linkedin: 'bg-blue-700',
   x: 'bg-neutral-700',
-  email: 'bg-violet-500',
+  email: 'bg-echo-500',
 }
 
 const STATUS_CONFIG: Record<string, { bg: string; text: string; ring: string; label: string }> = {
   draft:     { bg: 'bg-muted',          text: 'text-muted-foreground', ring: 'ring-border',           label: 'Draft' },
   approved:  { bg: 'bg-emerald-500/10', text: 'text-emerald-600',      ring: 'ring-emerald-500/20',   label: 'Approved' },
   scheduled: { bg: 'bg-blue-500/10',    text: 'text-blue-600',         ring: 'ring-blue-500/20',      label: 'Scheduled' },
-  posted:    { bg: 'bg-violet-500/10',  text: 'text-violet-600',       ring: 'ring-violet-500/20',    label: 'Posted' },
+  posted:    { bg: 'bg-echo-500/10',  text: 'text-echo-600',       ring: 'ring-echo-500/20',    label: 'Posted' },
 }
 
 function formatDate(iso: string) {
@@ -234,7 +234,7 @@ export default function DashboardPage() {
           <div className="grid grid-cols-2 gap-3">
             <StatCard
               icon={<Library className="w-4 h-4" />}
-              iconColor="bg-violet-500/10 text-violet-600"
+              iconColor="bg-echo-500/10 text-echo-600"
               label="Library Items"
               value={lib?.total ?? 0}
               sub={`${lib?.by_status?.['posted'] ?? 0} posted`}
@@ -457,8 +457,8 @@ export default function DashboardPage() {
         <div className="card-raised p-4">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-lg bg-violet-500/10 flex items-center justify-center">
-                <Brain className="w-3.5 h-3.5 text-violet-600" />
+              <div className="w-6 h-6 rounded-lg bg-echo-500/10 flex items-center justify-center">
+                <Brain className="w-3.5 h-3.5 text-echo-600" />
               </div>
               <h3 className="text-sm font-semibold">Echo&apos;s Insights</h3>
             </div>
@@ -552,7 +552,7 @@ function BrandHealthGauge({ score }: { score: number }) {
 
 const INSIGHT_CONFIG: Record<string, { icon: React.ReactNode; border: string; iconBg: string; ctaColor: string }> = {
   warning:     { icon: <AlertTriangle className="w-3.5 h-3.5" />, border: 'border-amber-500/30',   iconBg: 'bg-amber-500/10 text-amber-600',   ctaColor: 'text-amber-600 hover:text-amber-700' },
-  opportunity: { icon: <Lightbulb className="w-3.5 h-3.5" />,    border: 'border-violet-500/30',  iconBg: 'bg-violet-500/10 text-violet-600', ctaColor: 'text-violet-600 hover:text-violet-700' },
+  opportunity: { icon: <Lightbulb className="w-3.5 h-3.5" />,    border: 'border-echo-500/30',  iconBg: 'bg-echo-500/10 text-echo-600', ctaColor: 'text-echo-600 hover:text-echo-700' },
   tip:         { icon: <Info className="w-3.5 h-3.5" />,          border: 'border-blue-500/30',    iconBg: 'bg-blue-500/10 text-blue-600',     ctaColor: 'text-blue-600 hover:text-blue-700' },
   achievement: { icon: <Star className="w-3.5 h-3.5" />,          border: 'border-emerald-500/30', iconBg: 'bg-emerald-500/10 text-emerald-600', ctaColor: 'text-emerald-600 hover:text-emerald-700' },
 }

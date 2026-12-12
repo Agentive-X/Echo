@@ -236,7 +236,7 @@ export default function LibraryPage() {
               <button
                 onClick={handleCheckDrift}
                 disabled={driftChecking}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-violet-600 text-white rounded-md hover:bg-violet-700 disabled:opacity-50 transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-echo-600 text-white rounded-md hover:bg-echo-700 disabled:opacity-50 transition-colors"
               >
                 {driftChecking ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShieldAlert className="w-3.5 h-3.5" />} Drift Check
               </button>

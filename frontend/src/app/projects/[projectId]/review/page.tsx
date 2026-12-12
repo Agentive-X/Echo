@@ -20,7 +20,7 @@ const PLATFORM_COLORS: Record<string, string> = {
   tiktok:    'bg-neutral-500/10 text-neutral-600',
   linkedin:  'bg-blue-700/10 text-blue-700',
   x:         'bg-neutral-500/10 text-neutral-600',
-  email:     'bg-violet-500/10 text-violet-600',
+  email:     'bg-echo-500/10 text-echo-600',
 }
 
 const DECISION_CONFIG: Record<ReviewDecision | 'submitted', { icon: React.ReactNode; label: string; color: string }> = {

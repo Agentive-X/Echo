@@ -10,7 +10,7 @@ interface PageHeaderProps {
   subtitle?: string
   actions?: React.ReactNode
   showBack?: boolean
-  /** Tailwind classes for the icon container, e.g. "bg-violet-500/10 text-violet-600" */
+  /** Tailwind classes for the icon container, e.g. "bg-echo-500/10 text-echo-600" */
   iconColor?: string
   className?: string
 }

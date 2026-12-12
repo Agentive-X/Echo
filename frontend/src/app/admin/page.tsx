@@ -106,7 +106,7 @@ export default function AdminDashboardPage() {
                   label="Agency - $149/mo"
                   count={stats?.usersByTier.agency ?? 0}
                   total={stats?.totalUsers ?? 1}
-                  color="bg-violet-500"
+                  color="bg-echo-500"
                 />
               </>
             )}

@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils'
 const TIER_COLORS: Record<string, string> = {
   free: 'bg-muted-foreground/40 text-muted-foreground',
   pro: 'bg-primary/10 text-primary',
-  agency: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
+  agency: 'bg-echo-500/10 text-echo-600 dark:text-echo-400',
 }
 
 export default function AdminAnalyticsPage() {

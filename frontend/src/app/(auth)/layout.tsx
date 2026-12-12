@@ -6,9 +6,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       {/* Left panel */}
       <div className="hidden lg:flex lg:w-[460px] xl:w-[520px] flex-col justify-between bg-[#09090b] p-10 relative overflow-hidden shrink-0">
         {/* Decorative gradient orbs */}
-        <div className="pointer-events-none absolute -top-32 -left-32 w-80 h-80 rounded-full bg-violet-600/25 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-16 -right-16 w-72 h-72 rounded-full bg-violet-600/15 blur-3xl" />
-        <div className="pointer-events-none absolute top-1/2 left-1/3 w-40 h-40 rounded-full bg-violet-500/10 blur-2xl" />
+        <div className="pointer-events-none absolute -top-32 -left-32 w-80 h-80 rounded-full bg-echo-600/25 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-16 -right-16 w-72 h-72 rounded-full bg-echo-600/15 blur-3xl" />
+        <div className="pointer-events-none absolute top-1/2 left-1/3 w-40 h-40 rounded-full bg-echo-500/10 blur-2xl" />
 
         {/* Logo */}
         <div className="relative z-10 flex items-center gap-3">
@@ -31,7 +31,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               'AI content that actually sounds like you',
             ].map((text) => (
               <div key={text} className="flex items-center gap-2.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" />
+                <div className="w-1.5 h-1.5 rounded-full bg-echo-400 shrink-0" />
                 <span className="text-white/55 text-[13px]">{text}</span>
               </div>
             ))}

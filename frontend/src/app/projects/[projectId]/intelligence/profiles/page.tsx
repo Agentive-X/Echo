@@ -33,7 +33,7 @@ import type {
 const GEO_CONFIG: Record<GeographicScope, { label: string; color: string; icon: React.ReactNode }> = {
   'Local':    { label: 'Local',    color: 'text-slate-600 bg-slate-500/10 border-slate-500/20',      icon: <MapPin className="w-3 h-3" /> },
   'Regional': { label: 'Regional', color: 'text-blue-600 bg-blue-500/10 border-blue-500/20',          icon: <MapPin className="w-3 h-3" /> },
-  'National': { label: 'National', color: 'text-violet-600 bg-violet-500/10 border-violet-500/20',    icon: <Globe className="w-3 h-3" /> },
+  'National': { label: 'National', color: 'text-echo-600 bg-echo-500/10 border-echo-500/20',    icon: <Globe className="w-3 h-3" /> },
   'Global':   { label: 'Global',   color: 'text-emerald-600 bg-emerald-500/10 border-emerald-500/20', icon: <Globe className="w-3 h-3" /> },
 }
 
@@ -53,7 +53,7 @@ const DIRECTNESS_CONFIG: Record<Directness, { label: string; color: string; icon
 const POSITION_CONFIG: Record<MarketPosition, { label: string; color: string; bg: string; icon: React.ReactNode }> = {
   'Market Leader': { label: 'Market Leader', color: 'text-amber-600',   bg: 'bg-amber-500/10 border-amber-500/20',   icon: <Star className="w-3 h-3" /> },
   'Challenger':    { label: 'Challenger',    color: 'text-red-600',     bg: 'bg-red-500/10 border-red-500/20',       icon: <TrendingUp className="w-3 h-3" /> },
-  'Niche Player':  { label: 'Niche Player',  color: 'text-violet-600',  bg: 'bg-violet-500/10 border-violet-500/20', icon: <Target className="w-3 h-3" /> },
+  'Niche Player':  { label: 'Niche Player',  color: 'text-echo-600',  bg: 'bg-echo-500/10 border-echo-500/20', icon: <Target className="w-3 h-3" /> },
   'New Entrant':   { label: 'New Entrant',   color: 'text-emerald-600', bg: 'bg-emerald-500/10 border-emerald-500/20', icon: <Sparkles className="w-3 h-3" /> },
 }
 
@@ -298,7 +298,7 @@ function ProfileCard({
               </span>
               <button
                 onClick={e => { e.stopPropagation(); onDeepDive() }}
-                className="text-[11px] text-violet-400 hover:text-violet-300 flex items-center gap-0.5 transition-colors"
+                className="text-[11px] text-echo-400 hover:text-echo-300 flex items-center gap-0.5 transition-colors"
               >
                 <Zap className="w-3 h-3" /> Deep Dive
               </button>
@@ -379,7 +379,7 @@ function DetailPanel({
         <div className="flex items-center gap-2">
           <button
             onClick={onDeepDive}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-500/10 text-violet-400 hover:bg-violet-500/20 text-xs font-medium transition-colors border border-violet-500/20"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-echo-500/10 text-echo-400 hover:bg-echo-500/20 text-xs font-medium transition-colors border border-echo-500/20"
           >
             <Zap className="w-3.5 h-3.5" />
             Deep Dive
@@ -711,7 +711,7 @@ const GROUP_BUCKETS: Record<GroupBy, { key: string; label: string; color: string
   geographic_scope: [
     { key: 'Local',    label: 'Local',    color: 'text-slate-600 bg-slate-500/10 border-slate-500/20',      icon: <MapPin className="w-3 h-3" /> },
     { key: 'Regional', label: 'Regional', color: 'text-blue-600 bg-blue-500/10 border-blue-500/20',          icon: <MapPin className="w-3 h-3" /> },
-    { key: 'National', label: 'National', color: 'text-violet-600 bg-violet-500/10 border-violet-500/20',    icon: <Globe className="w-3 h-3" /> },
+    { key: 'National', label: 'National', color: 'text-echo-600 bg-echo-500/10 border-echo-500/20',    icon: <Globe className="w-3 h-3" /> },
     { key: 'Global',   label: 'Global',   color: 'text-emerald-600 bg-emerald-500/10 border-emerald-500/20', icon: <Globe className="w-3 h-3" /> },
   ],
   size_tier: [
@@ -728,7 +728,7 @@ const GROUP_BUCKETS: Record<GroupBy, { key: string; label: string; color: string
   market_position: [
     { key: 'Market Leader', label: 'Market Leaders',  color: 'text-amber-600 bg-amber-500/10 border-amber-500/20',   icon: <Star className="w-3 h-3" /> },
     { key: 'Challenger',    label: 'Challengers',     color: 'text-red-600 bg-red-500/10 border-red-500/20',         icon: <TrendingUp className="w-3 h-3" /> },
-    { key: 'Niche Player',  label: 'Niche Players',   color: 'text-violet-600 bg-violet-500/10 border-violet-500/20', icon: <Target className="w-3 h-3" /> },
+    { key: 'Niche Player',  label: 'Niche Players',   color: 'text-echo-600 bg-echo-500/10 border-echo-500/20', icon: <Target className="w-3 h-3" /> },
     { key: 'New Entrant',   label: 'New Entrants',    color: 'text-emerald-600 bg-emerald-500/10 border-emerald-500/20', icon: <Sparkles className="w-3 h-3" /> },
   ],
 }
@@ -810,7 +810,7 @@ function ClassificationView({
                     <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" onClick={e => e.stopPropagation()}>
                       <button
                         onClick={() => onDeepDive(profile)}
-                        className="flex items-center gap-1 px-2 py-1 rounded-lg bg-violet-500/10 text-violet-400 hover:bg-violet-500/20 transition-colors text-[10px] font-medium"
+                        className="flex items-center gap-1 px-2 py-1 rounded-lg bg-echo-500/10 text-echo-400 hover:bg-echo-500/20 transition-colors text-[10px] font-medium"
                         title="Run 7-layer deep research"
                       >
                         <Zap className="w-3 h-3" /> Deep Dive

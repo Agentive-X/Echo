@@ -42,10 +42,10 @@ const STATUS_COLORS: Record<string, string> = {
   in_review: '#f59e0b',
   approved: '#10b981',
   scheduled: '#3b82f6',
-  posted: '#8b5cf6',
+  posted: '#9A5A6E',
 }
 
-const PIE_FALLBACK = ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#3b82f6']
+const PIE_FALLBACK = ['#6366f1', '#9A5A6E', '#ec4899', '#f59e0b', '#10b981', '#3b82f6']
 
 // ---------------------------------------------------------------------------
 // Activity event metadata

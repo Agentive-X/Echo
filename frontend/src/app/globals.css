@@ -9,44 +9,44 @@
   --card-foreground: 215 25% 15%;
   --popover: 0 0% 100%;
   --popover-foreground: 215 25% 15%;
-  --primary: 262 83% 58%; /* Echo violet #7C3AED */
+  --primary: 341 26% 48%; /* Echo mauve #9A5A6E */
   --primary-foreground: 0 0% 100%;
-  --primary-subtle: 262 83% 94%;
-  --secondary: 262 30% 95%;
-  --secondary-foreground: 262 60% 30%;
-  --muted: 262 15% 94%;
+  --primary-subtle: 341 30% 94%;
+  --secondary: 341 30% 95%;
+  --secondary-foreground: 341 30% 30%;
+  --muted: 341 15% 94%;
   --muted-foreground: 215 15% 45%;
-  --accent: 262 83% 96%;
-  --accent-foreground: 262 83% 35%;
+  --accent: 341 30% 96%;
+  --accent-foreground: 341 30% 32%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  --border: 262 15% 88%;
-  --input: 262 15% 88%;
-  --ring: 262 83% 58%;
+  --border: 341 15% 88%;
+  --input: 341 15% 88%;
+  --ring: 341 26% 48%;
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: 260 18% 7%; /* Deep violet-tinted black */
-  --foreground: 262 10% 95%;
-  --card: 260 18% 10%;
-  --card-foreground: 262 10% 95%;
-  --popover: 260 18% 10%;
-  --popover-foreground: 262 10% 95%;
-  --primary: 262 83% 68%; /* Brighter violet for dark bg */
+  --background: 341 12% 7%;
+  --foreground: 341 10% 95%;
+  --card: 341 12% 10%;
+  --card-foreground: 341 10% 95%;
+  --popover: 341 12% 10%;
+  --popover-foreground: 341 10% 95%;
+  --primary: 341 30% 66%; /* Echo light mauve for dark bg (near #C49FAB) */
   --primary-foreground: 0 0% 100%;
-  --primary-subtle: 262 50% 20%;
-  --secondary: 262 20% 18%;
-  --secondary-foreground: 262 10% 95%;
-  --muted: 262 20% 15%;
-  --muted-foreground: 262 10% 65%;
-  --accent: 262 50% 18%;
-  --accent-foreground: 262 83% 90%;
+  --primary-subtle: 341 22% 20%;
+  --secondary: 341 20% 18%;
+  --secondary-foreground: 341 10% 95%;
+  --muted: 341 20% 15%;
+  --muted-foreground: 341 10% 65%;
+  --accent: 341 22% 18%;
+  --accent-foreground: 341 40% 90%;
   --destructive: 0 62% 30%;
-  --destructive-foreground: 262 10% 98%;
-  --border: 262 20% 20%;
-  --input: 262 20% 20%;
-  --ring: 262 83% 68%;
+  --destructive-foreground: 341 10% 98%;
+  --border: 341 20% 20%;
+  --input: 341 20% 20%;
+  --ring: 341 30% 66%;
 }
 
 * {
@@ -98,7 +98,7 @@ body {
   @apply bg-gradient-to-r from-foreground to-foreground/50 bg-clip-text text-transparent;
 }
 .text-gradient-primary {
-  background: linear-gradient(135deg, hsl(262 83% 58%), hsl(217 91% 60%));
+  background: linear-gradient(135deg, hsl(341 26% 48%), hsl(341 24% 70%));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -114,7 +114,7 @@ body {
 }
 
 /* ── Section accent colours (used as Tailwind text/bg classes inline) ──── */
-/* create    → primary (violet)    */
+/* create    → primary (Echo mauve) */
 /* distribute→ emerald-500 #10b981 */
 /* analyse   → blue-500    #3b82f6 */
 /* compete   → amber-500   #f59e0b */

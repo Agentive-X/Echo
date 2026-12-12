@@ -105,7 +105,7 @@ export default function AdminModerationPage() {
         <StatPill label="Pending review" value={stats?.pending} color="text-amber-600 dark:text-amber-400" loading={loading} />
         <StatPill label="Actioned" value={stats?.actioned} color="text-destructive" loading={loading} />
         <StatPill label="Dismissed" value={stats?.dismissed} color="text-emerald-600 dark:text-emerald-400" loading={loading} />
-        <StatPill label="Abuse suspects" value={abuse?.suspects.length} color="text-violet-600 dark:text-violet-400" loading={loading} />
+        <StatPill label="Abuse suspects" value={abuse?.suspects.length} color="text-echo-600 dark:text-echo-400" loading={loading} />
       </div>
 
       {/* Tabs */}
@@ -128,7 +128,7 @@ export default function AdminModerationPage() {
             <UserX className="w-3.5 h-3.5" />
             Abuse Patterns
             {(abuse?.suspects.length ?? 0) > 0 && (
-              <span className="ml-1 inline-flex items-center justify-center h-4 min-w-4 px-1 rounded-full bg-violet-500 text-white text-[10px] font-bold">
+              <span className="ml-1 inline-flex items-center justify-center h-4 min-w-4 px-1 rounded-full bg-echo-500 text-white text-[10px] font-bold">
                 {abuse!.suspects.length}
               </span>
             )}
@@ -336,7 +336,7 @@ function AbuseSuspectTable({ report }: { report: AbuseReport | null }) {
     <Card>
       <CardHeader className="pb-3">
         <CardTitle className="text-sm font-semibold flex items-center gap-2">
-          <UserX className="w-4 h-4 text-violet-500" />
+          <UserX className="w-4 h-4 text-echo-500" />
           High-Volume Users
           <span className="text-xs font-normal text-muted-foreground ml-auto">
             Platform avg: {report.platformAvg.toFixed(1)} msgs/user · threshold: 5× avg or 200+
@@ -440,7 +440,7 @@ function TierPill({ tier }: { tier: string }) {
   const styles: Record<string, string> = {
     free: 'bg-muted text-muted-foreground',
     pro: 'bg-primary/10 text-primary',
-    agency: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
+    agency: 'bg-echo-500/10 text-echo-600 dark:text-echo-400',
   }
   return (
     <span

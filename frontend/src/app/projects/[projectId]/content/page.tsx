@@ -16,8 +16,8 @@ const FEATURES = [
     path: 'headline',
     credits: 5,
     tag: 'Claude',
-    iconColor: 'bg-violet-500/10 text-violet-600',
-    accentColor: 'hover:border-violet-500/40',
+    iconColor: 'bg-echo-500/10 text-echo-600',
+    accentColor: 'hover:border-echo-500/40',
   },
   {
     key: 'video-script',
@@ -84,7 +84,7 @@ export default function ContentHubPage() {
     <div className="flex flex-col flex-1 overflow-hidden">
       <PageHeader
         icon={<FileText className="w-4 h-4" />}
-        iconColor="bg-violet-500/10 text-violet-600"
+        iconColor="bg-echo-500/10 text-echo-600"
         title="Content Studio"
         subtitle="Advanced content creation tools"
         showBack
