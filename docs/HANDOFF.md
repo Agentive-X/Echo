@@ -16,7 +16,7 @@ Last updated: 2026-12-12
 | 3 | Adopt Leo's CI (Next.js typecheck + lint, backend pytest, single `CI passed` gate); align docs with the repository standard. | Done (same PR) |
 | 4 | Encrypt connector credentials at rest (WordPress app passwords, GA4 / Search Console / Threads OAuth tokens) with a key from the environment; read legacy values for migration. | Done (same PR, second commit) |
 | 5 | Re-theme the UI from Leo violet (`#7c3aed`) to the Echo palette (`#9A5A6E` / `#C49FAB`) defined by the website. | Done: `echo` Tailwind scale (600 = #9A5A6E, 300 = #C49FAB), theme tokens and dark surfaces retinted; per-brand avatar gradients in `brand-utils.ts` and semantic `purple-*` category colours left as is. |
-| 6 | SSRF guard on user-supplied URLs (WordPress site URL, ingestion URLs): block private/loopback/link-local targets. | Done: WordPress site URLs (connection test and publish) must be public HTTPS hosts. Ingestion URLs still need the same guard. |
+| 6 | SSRF guard on user-supplied URLs (WordPress site URL, ingestion URLs): block private/loopback/link-local targets. | Done: WordPress site URLs (connection test and publish) must be public HTTPS hosts. Audit: no other user-supplied URL is fetched by Echo's server; competitor, brand and social scraping is delegated to Firecrawl, Tavily, Apify and Brandfetch. Any new direct fetch of a user URL must call `url_guard.assert_public_http_url` first. |
 | 7 | Per-channel publishing policy: publishing to WordPress/Threads requires an explicit, recorded per-channel opt-in, matching the website promise "drafts for approval by default". | Done: off by default; admins toggle per channel in Settings → Integrations → Publishing; changes record who and when. WordPress drafts stay allowed. |
 | 8 | Stand up Echo-owned infrastructure: Firebase project, Railway (API) and Vercel (web) projects, `echo.agentivex.online` DNS, secrets. Needs owner accounts. | Blocked on owner |
 | 9 | Decide the fate of the Leo repo and any Leo production data (archive vs. keep running; Firestore data migration of `leo_*` lead-score fields and browser storage keys, which were renamed to `echo_*`). | Blocked on owner |
@@ -38,7 +38,7 @@ Last updated: 2026-12-12
 
 - No Echo deployment or environment exists; Leo's Railway/Vercel/Firebase configuration names still need Echo equivalents.
 - `CREDENTIALS_ENCRYPTION_KEY` must be set in every environment; without it, connecting GA4, Search Console, Threads or WordPress fails instead of storing plaintext. Legacy plaintext/base64 records are still readable and are re-encrypted on their next save.
-- Ingestion and scraping URLs are not yet run through `url_guard`; only WordPress site URLs are.
+- Scraping depends on third-party providers (Firecrawl, Tavily, Apify) to refuse internal targets; Echo's server itself fetches only WordPress site URLs, which are guarded.
 - Fixed alongside step 7: publishing used a CMS connection by ID without checking it belonged to the project in the URL.
 - Existing projects start with direct publishing off, so a team that published live to WordPress or Threads under Leo must have an admin turn the channel on.
 - Test coverage is thin relative to the codebase (3 backend test modules; no frontend tests).
